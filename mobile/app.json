@@ -1,0 +1,83 @@
+{
+  "expo": {
+    "name": "AfriSend",
+    "slug": "afrisend",
+    "scheme": "afrisend",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.latino12.afrisend",
+      "infoPlist": {
+        "NSCameraUsageDescription": "AfriSend uses your camera to capture your Qatar ID and a selfie for identity verification.",
+        "NSFaceIDUsageDescription": "AfriSend uses Face ID to unlock the app and approve transfers.",
+        "NSPhotoLibraryUsageDescription": "AfriSend lets you pick ID photos and a profile photo from your library."
+      }
+    },
+    "android": {
+      "package": "com.latino12.afrisend",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "USE_BIOMETRIC",
+        "USE_FINGERPRINT"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single",
+      "name": "AfriSend (Demo)",
+      "themeColor": "#084C38"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "AfriSend uses your camera to capture your Qatar ID and a selfie for identity verification."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "AfriSend lets you pick ID photos and a profile photo from your library.",
+          "cameraPermission": "AfriSend uses your camera to capture your Qatar ID and a selfie for identity verification."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "AfriSend uses Face ID to unlock the app and approve transfers."
+        }
+      ],
+      "expo-sharing",
+      "expo-font",
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {}
+    }
+  }
+}
