@@ -1,0 +1,18 @@
+{
+  "name": "afrisend-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototype API for AfriSend (Flutterwave v3 proxy). Not for production use: see README.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.0",
+    "express": "^4.21.0"
+  }
+}
