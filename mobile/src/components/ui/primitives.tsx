@@ -1,3 +1,4 @@
+import { FlagRound } from '@/components/ui/Flag';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { isValidElement, type ReactNode } from 'react';
 import { Image, Pressable, StyleSheet, Switch, Text, View, type StyleProp, type ViewStyle } from 'react-native';
@@ -159,7 +160,7 @@ export function Badge({ label, tone = 'brand', icon }: { label: string; tone?: T
 }
 
 /* ------------------------------------------------------------------ Avatar & flag */
-export function Avatar({ name, uri, size = 44, color, badge }: { name: string; uri?: string; size?: number; color?: string; badge?: string }) {
+export function Avatar({ name, uri, size = 44, color, country }: { name: string; uri?: string; size?: number; color?: string; country?: string }) {
   const accent = accentFor(name);
   return (
     <View style={{ width: size, height: size }}>
@@ -170,9 +171,9 @@ export function Avatar({ name, uri, size = 44, color, badge }: { name: string; u
           <Text style={[styles.avatarText, { fontSize: size * 0.36, color: accent.fg }]}>{initials(name)}</Text>
         </View>
       )}
-      {badge ? (
+      {country ? (
         <View style={styles.avatarBadge}>
-          <Text style={{ fontSize: 11 }}>{badge}</Text>
+          <FlagRound code={country} size={Math.max(18, Math.round(size * 0.42))} />
         </View>
       ) : null}
     </View>
@@ -262,7 +263,7 @@ const styles = StyleSheet.create({
 
   avatar: { alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontWeight: '800', color: colors.primary },
-  avatarBadge: { position: 'absolute', right: -3, bottom: -3, backgroundColor: colors.white, borderRadius: 10, paddingHorizontal: 1 },
+  avatarBadge: { position: 'absolute', right: -4, bottom: -4, borderRadius: 999, ...shadow.card },
 
   empty: { alignItems: 'center', paddingVertical: spacing.xxxl, paddingHorizontal: spacing.xl },
   emptyIcon: { width: 64, height: 64, borderRadius: 32, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.lg },

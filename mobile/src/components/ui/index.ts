@@ -1,6 +1,7 @@
 export { AppHeader, HeaderIconButton, goBackOr } from './AppHeader';
 export { Button } from './Button';
 export { DemoBanner } from './DemoBanner';
+export { Flag, FlagRound } from './Flag';
 export { Icon, type IconName } from './Icon';
 export { OtpInput } from './OtpInput';
 export { PinPad } from './PinPad';
