@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import { forwardRef, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
 
@@ -8,7 +8,7 @@ interface TextFieldProps extends TextInputProps {
   label?: string;
   error?: string | null;
   hint?: string;
-  icon?: keyof typeof Ionicons.glyphMap;
+  icon?: IconName;
   prefix?: ReactNode;
   suffix?: ReactNode;
   /** Shows an eye toggle for passwords. */
@@ -33,7 +33,7 @@ export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function 
           !editable && styles.readOnly,
         ]}
       >
-        {icon ? <Ionicons name={icon} size={18} color={focused ? colors.primary : colors.textSubtle} /> : null}
+        {icon ? <Icon name={icon} size={18} color={focused ? colors.primary : colors.textSubtle} /> : null}
         {prefix}
         <TextInput
           {...rest}
@@ -54,7 +54,7 @@ export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function 
         />
         {secureToggle ? (
           <Pressable onPress={() => setHidden((h) => !h)} hitSlop={8} accessibilityLabel={hidden ? 'Show password' : 'Hide password'}>
-            <Ionicons name={hidden ? 'eye-outline' : 'eye-off-outline'} size={20} color={colors.textMuted} />
+            <Icon name={hidden ? 'eye-outline' : 'eye-off-outline'} size={20} color={colors.textMuted} />
           </Pressable>
         ) : null}
         {suffix}

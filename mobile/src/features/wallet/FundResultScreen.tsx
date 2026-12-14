@@ -1,4 +1,4 @@
-import { AntDesign, Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -35,7 +35,7 @@ export default function FundResultScreen() {
       <View style={styles.top}>
         <View style={[styles.ring, pending && { backgroundColor: colors.warningSoft }]}>
           <View style={[styles.circle, pending && { backgroundColor: colors.warning }]}>
-            {pending ? <Ionicons name="time" size={40} color={colors.white} /> : <AntDesign name="check" size={40} color={colors.white} />}
+            {pending ? <Icon name="time" size={40} color={colors.white} /> : <Icon name="check" size={40} color={colors.white} />}
           </View>
         </View>
         <Text style={styles.title}>{pending ? 'Waiting for your transfer' : t('fundSuccess')}</Text>

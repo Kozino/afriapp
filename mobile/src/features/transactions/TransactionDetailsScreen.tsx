@@ -1,6 +1,7 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { confirm, toast } from '@/components/feedback/dialogStore';
 import { PAYOUT_LABEL, STATUS_META } from '@/components/domain/TransactionRow';
@@ -53,6 +54,15 @@ export default function TransactionDetailsScreen() {
       header={<AppHeader title={isTransfer ? t('transactionReceipt') : 'Top-up details'} right={<HeaderIconButton icon="share-outline" label="Share receipt" onPress={() => shareReceipt(tx)} />} />}
     >
       <Card style={styles.hero}>
+        <LinearGradient colors={[colors.primary, colors.teal, colors.orange]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.band} />
+        <View style={styles.receiptHead}>
+          <Image source={require('../../../assets/images/logo.png')} style={styles.logo} resizeMode="contain" accessibilityLabel="AfriSend" />
+          <View style={{ alignItems: 'flex-end' }}>
+            <Text style={styles.receiptTitle}>{isTransfer ? 'Transfer receipt' : 'Top-up receipt'}</Text>
+            <Text style={styles.receiptNo}>No. {tx.reference}</Text>
+          </View>
+        </View>
+        <View style={styles.perf} />
         <Text style={styles.heroLabel}>{isTransfer ? `Sent to ${tx.beneficiary?.fullName}` : 'Added to wallet'}</Text>
         <Text style={styles.heroAmount}>
           {isTransfer ? '−' : '+'}
@@ -77,7 +87,7 @@ export default function TransactionDetailsScreen() {
         {timeline.map((step, i) => (
           <View key={step.label} style={styles.step}>
             <View style={styles.stepRail}>
-              <Ionicons name={step.done ? 'checkmark-circle' : 'ellipse-outline'} size={20} color={step.done ? colors.success : colors.textSubtle} />
+              <Icon name={step.done ? 'checkmark-circle' : 'ellipse-outline'} size={20} color={step.done ? colors.success : colors.textSubtle} />
               {i < timeline.length - 1 ? <View style={[styles.stepLine, step.done && { backgroundColor: colors.success }]} /> : null}
             </View>
             <Text style={[styles.stepText, !step.done && { color: colors.textMuted }]}>{step.label}</Text>
@@ -143,7 +153,13 @@ export default function TransactionDetailsScreen() {
 }
 
 const styles = StyleSheet.create({
-  hero: { alignItems: 'center', gap: 6, paddingVertical: spacing.xl },
+  hero: { alignItems: 'center', gap: 6, paddingTop: 0, paddingBottom: spacing.xl, overflow: 'hidden' },
+  band: { alignSelf: 'stretch', height: 6, marginHorizontal: -spacing.lg },
+  receiptHead: { alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: spacing.md },
+  logo: { width: 64, height: 66 },
+  receiptTitle: { fontWeight: '800', color: colors.text, fontSize: font.md },
+  receiptNo: { color: colors.textMuted, fontSize: font.xs, marginTop: 2 },
+  perf: { alignSelf: 'stretch', borderTopWidth: 1.5, borderStyle: 'dashed', borderColor: colors.border, marginVertical: spacing.md },
   heroLabel: { color: colors.textMuted, fontWeight: '600', fontSize: font.md },
   heroAmount: { fontSize: 30, fontWeight: '800', color: colors.textStrong },
   heroCcy: { fontSize: font.lg },

@@ -1,4 +1,4 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -51,7 +51,7 @@ export default function LinkedAccountsScreen() {
   const Item = ({ m }: { m: PaymentMethod }) => (
     <Pressable onPress={() => manage(m)} style={styles.item} accessibilityRole="button">
       <View style={styles.icon}>
-        <MaterialCommunityIcons name={m.type === 'card' ? 'credit-card-outline' : 'bank'} size={22} color={colors.primary} />
+        <Icon name={m.type === 'card' ? 'credit-card-outline' : 'bank'} size={22} color={colors.primary} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={styles.name}>{m.label}</Text>
@@ -61,7 +61,7 @@ export default function LinkedAccountsScreen() {
         </Text>
       </View>
       {m.isDefault ? <Badge label={t('default')} /> : null}
-      <MaterialCommunityIcons name="dots-vertical" size={20} color={colors.textMuted} />
+      <Icon name="dots-vertical" size={20} color={colors.textMuted} />
     </Pressable>
   );
 

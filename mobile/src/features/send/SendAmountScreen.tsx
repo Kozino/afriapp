@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -126,10 +126,10 @@ export default function SendAmountScreen() {
         ) : (
           <>
             <View style={styles.emptyAvatar}>
-              <Ionicons name="person-add-outline" size={20} color={colors.primary} />
+              <Icon name="person-add-outline" size={20} color={colors.primary} />
             </View>
             <Text style={[styles.recipientName, { flex: 1 }]}>Choose who you are sending to</Text>
-            <Ionicons name="chevron-down" size={18} color={colors.textMuted} />
+            <Icon name="chevron-down" size={18} color={colors.textMuted} />
           </>
         )}
       </Pressable>
@@ -188,7 +188,7 @@ export default function SendAmountScreen() {
 
       {ben ? (
         <Pressable style={styles.methodRow} onPress={() => router.push({ pathname: '/send/method', params: { beneficiaryId: ben.id } })} accessibilityRole="button">
-          <Ionicons name={method === 'bank' ? 'business-outline' : method === 'mobile' ? 'phone-portrait-outline' : 'storefront-outline'} size={18} color={colors.primary} />
+          <Icon name={method === 'bank' ? 'business-outline' : method === 'mobile' ? 'phone-portrait-outline' : 'storefront-outline'} size={18} color={colors.primary} />
           <Text style={styles.methodText}>
             {t('deliveryMethod')}: <Text style={{ fontWeight: '800' }}>{PAYOUT_LABEL[method]}</Text>
           </Text>
@@ -212,7 +212,7 @@ export default function SendAmountScreen() {
             description: `${getCorridor(b.country).country} · ${b.bankName ?? b.mobileProvider ?? b.cashPartner}`,
             left: <Avatar name={b.fullName} size={38} badge={getCorridor(b.country).flag} />,
           })),
-          { value: '__new', label: 'Add a new recipient', left: <View style={styles.emptyAvatarSmall}><Ionicons name="add" size={20} color={colors.primary} /></View> },
+          { value: '__new', label: 'Add a new recipient', left: <View style={styles.emptyAvatarSmall}><Icon name="add" size={20} color={colors.primary} /></View> },
         ]}
         selected={beneficiaryId}
         onSelect={(v) => (v === '__new' ? router.push({ pathname: '/beneficiaries/new', params: { returnTo: 'send' } }) : selectRecipient(v))}

@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router } from 'expo-router';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 
@@ -60,7 +60,7 @@ export default function SecurityScreen() {
     <Screen header={<AppHeader title="Security & privacy" />}>
       <View style={styles.status}>
         <View style={styles.statusIcon}>
-          <Ionicons name="shield-checkmark" size={26} color={colors.white} />
+          <Icon name="shield-checkmark" size={26} color={colors.white} />
         </View>
         <View style={{ flex: 1 }}>
           <Text style={styles.statusTitle}>Security level: {strength}</Text>
@@ -70,7 +70,7 @@ export default function SecurityScreen() {
 
       {security.frozen ? (
         <Card style={styles.frozen}>
-          <Ionicons name="snow" size={22} color={colors.info} />
+          <Icon name="snow" size={22} color={colors.info} />
           <View style={{ flex: 1 }}>
             <Text style={styles.frozenTitle}>Account frozen</Text>
             <Text style={styles.frozenText}>Transfers and top-ups are blocked.</Text>

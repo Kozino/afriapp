@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { toast } from '@/components/feedback/dialogStore';
@@ -31,7 +31,7 @@ export default function LanguageScreen() {
                 <Text style={styles.name}>{l.nativeName}</Text>
                 <Text style={styles.sub}>{l.name}</Text>
               </View>
-              <Ionicons name={active ? 'radio-button-on' : 'radio-button-off'} size={22} color={colors.primary} />
+              <Icon name={active ? 'radio-button-on' : 'radio-button-off'} size={22} color={colors.primary} />
             </Pressable>
           );
         })}

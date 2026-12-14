@@ -1,4 +1,4 @@
-import { AntDesign, Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -49,7 +49,7 @@ export default function TransferResultScreen() {
       <View style={styles.top}>
         <View style={[styles.ring, failed && { backgroundColor: colors.dangerSoft }]}>
           <View style={[styles.circle, failed && { backgroundColor: colors.danger }]}>
-            {failed ? <Ionicons name="close" size={42} color={colors.white} /> : <AntDesign name="check" size={40} color={colors.white} />}
+            {failed ? <Icon name="close" size={42} color={colors.white} /> : <Icon name="check" size={40} color={colors.white} />}
           </View>
         </View>
         <Text style={styles.title}>{failed ? 'Transfer failed' : tx.status === 'completed' ? t('transferSuccess') : 'Transfer on its way'}</Text>

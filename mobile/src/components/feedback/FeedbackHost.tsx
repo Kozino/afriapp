@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { useEffect, useState } from 'react';
 import { Animated, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -38,7 +38,7 @@ export function FeedbackHost() {
           <View style={styles.dialog} accessibilityRole="alert">
             {icon && (
               <View style={[styles.iconWrap, { backgroundColor: icon.bg }]}>
-                <Ionicons name={icon.name} size={28} color={icon.color} />
+                <Icon name={icon.name} size={28} color={icon.color} />
               </View>
             )}
             <Text style={styles.title}>{dialog?.title}</Text>
@@ -69,7 +69,7 @@ export function FeedbackHost() {
 
       {toast && (
         <Animated.View pointerEvents="none" style={[styles.toast, { top: insets.top + 12, opacity }]}>
-          <Ionicons
+          <Icon
             name={toast.tone === 'error' ? 'alert-circle' : toast.tone === 'info' ? 'information-circle' : 'checkmark-circle'}
             size={18}
             color={toast.tone === 'error' ? '#FCA5A5' : colors.mint}

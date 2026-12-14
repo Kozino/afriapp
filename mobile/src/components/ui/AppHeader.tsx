@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -35,7 +35,7 @@ export function AppHeader({ title, subtitle, back = true, backIcon = 'chevron-ba
             accessibilityLabel="Go back"
             style={({ pressed }) => [styles.iconBtn, dark && styles.iconBtnDark, pressed && { opacity: 0.7 }]}
           >
-            <Ionicons name={backIcon} size={22} color={dark ? colors.white : colors.textStrong} />
+            <Icon name={backIcon} size={22} color={dark ? colors.white : colors.textStrong} />
           </Pressable>
         ) : null}
       </View>
@@ -59,7 +59,7 @@ export function HeaderIconButton({
   label,
   badge,
 }: {
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: IconName;
   onPress: () => void;
   label: string;
   badge?: boolean;
@@ -72,7 +72,7 @@ export function HeaderIconButton({
       accessibilityLabel={label}
       style={({ pressed }) => [styles.iconBtn, pressed && { opacity: 0.7 }]}
     >
-      <Ionicons name={icon} size={20} color={colors.primary} />
+      <Icon name={icon} size={20} color={colors.primary} />
       {badge ? <View style={styles.badge} /> : null}
     </Pressable>
   );

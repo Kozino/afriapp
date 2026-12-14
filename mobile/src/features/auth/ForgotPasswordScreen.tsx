@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -24,7 +24,7 @@ export default function ForgotPasswordScreen() {
   return (
     <Screen header={<AppHeader />} background={colors.surface}>
       <View style={styles.icon}>
-        <Ionicons name="key-outline" size={32} color={colors.primary} />
+        <Icon name="key-outline" size={32} color={colors.primary} />
       </View>
       <Text style={styles.title}>Reset your password</Text>
       <Text style={styles.subtitle}>Enter the email linked to your account. We will send you a 6-digit code to set a new password.</Text>

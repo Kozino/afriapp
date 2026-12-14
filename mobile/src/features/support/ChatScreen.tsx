@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -60,7 +60,7 @@ export default function ChatScreen() {
       <View style={styles.composer}>
         <TextInput value={text} onChangeText={setText} placeholder="Write a message" placeholderTextColor={colors.textSubtle} style={styles.input} multiline accessibilityLabel="Message" />
         <Pressable onPress={submit} style={[styles.send, !text.trim() && { opacity: 0.4 }]} disabled={!text.trim()} accessibilityLabel="Send message">
-          <Ionicons name="send" size={18} color={colors.white} />
+          <Icon name="send" size={18} color={colors.white} />
         </Pressable>
       </View>
     </Screen>

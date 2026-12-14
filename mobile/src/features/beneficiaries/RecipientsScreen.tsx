@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -36,18 +36,18 @@ export default function RecipientsScreen() {
 
         <Pressable style={styles.sendNew} onPress={() => router.push('/send')} accessibilityRole="button">
           <View style={styles.sendIcon}>
-            <Ionicons name="paper-plane" size={20} color={colors.white} />
+            <Icon name="paper-plane" size={20} color={colors.white} />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.sendTitle}>{t('sendMoney')}</Text>
             <Text style={styles.sendSub}>Bank, mobile money or cash pickup in 16 countries</Text>
           </View>
-          <Ionicons name="chevron-forward" size={20} color={colors.white} />
+          <Icon name="chevron-forward" size={20} color={colors.white} />
         </Pressable>
 
         {beneficiaries.length > 3 ? (
           <View style={styles.search}>
-            <Ionicons name="search" size={18} color={colors.textSubtle} />
+            <Icon name="search" size={18} color={colors.textSubtle} />
             <TextInput value={q} onChangeText={setQ} placeholder="Search recipients" placeholderTextColor={colors.textSubtle} style={styles.searchInput} />
           </View>
         ) : null}
@@ -70,10 +70,10 @@ export default function RecipientsScreen() {
                   </View>
                 </Pressable>
                 <Pressable onPress={() => updateBeneficiary(b.id, { favourite: !b.favourite })} hitSlop={8} accessibilityLabel={b.favourite ? 'Remove from favourites' : 'Add to favourites'}>
-                  <Ionicons name={b.favourite ? 'star' : 'star-outline'} size={20} color={b.favourite ? '#F59E0B' : colors.textSubtle} />
+                  <Icon name={b.favourite ? 'star' : 'star-outline'} size={20} color={b.favourite ? '#F59E0B' : colors.textSubtle} />
                 </Pressable>
                 <Pressable onPress={() => router.push({ pathname: '/beneficiaries/[id]', params: { id: b.id } })} hitSlop={8} accessibilityLabel={`Edit ${b.fullName}`}>
-                  <Ionicons name="create-outline" size={20} color={colors.textMuted} />
+                  <Icon name="create-outline" size={20} color={colors.textMuted} />
                 </Pressable>
               </View>
             );
@@ -97,10 +97,10 @@ const styles = StyleSheet.create({
   frame: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center' },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: spacing.xl, paddingVertical: spacing.md },
   title: { fontSize: font.xl, fontWeight: '800', color: colors.textStrong },
-  sendNew: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.primary, marginHorizontal: spacing.xl, padding: spacing.lg, borderRadius: radius.lg },
-  sendIcon: { width: 42, height: 42, borderRadius: 21, backgroundColor: colors.primaryMid, alignItems: 'center', justifyContent: 'center' },
+  sendNew: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.orange, marginHorizontal: spacing.xl, padding: spacing.lg, borderRadius: radius.lg },
+  sendIcon: { width: 42, height: 42, borderRadius: 21, backgroundColor: 'rgba(255,255,255,0.25)', alignItems: 'center', justifyContent: 'center' },
   sendTitle: { color: colors.white, fontWeight: '800', fontSize: font.base },
-  sendSub: { color: colors.mint, fontSize: font.xs + 0.5, marginTop: 2 },
+  sendSub: { color: 'rgba(255,255,255,0.9)', fontSize: font.xs + 0.5, marginTop: 2 },
   search: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, marginHorizontal: spacing.xl, marginTop: spacing.lg, backgroundColor: colors.surface, borderRadius: radius.md, paddingHorizontal: spacing.md, borderWidth: 1, borderColor: colors.border },
   searchInput: { flex: 1, paddingVertical: 11, fontSize: font.md, color: colors.text, outlineStyle: 'none' } as never,
   list: { padding: spacing.xl, gap: spacing.sm },

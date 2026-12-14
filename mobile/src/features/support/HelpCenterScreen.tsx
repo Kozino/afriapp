@@ -1,4 +1,4 @@
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import { router } from 'expo-router';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -42,13 +42,13 @@ export default function HelpCenterScreen() {
 
       <Pressable style={styles.chat} onPress={() => router.push('/support/new')} accessibilityRole="button">
         <View style={styles.chatIcon}>
-          <Ionicons name="chatbubbles" size={22} color={colors.white} />
+          <Icon name="chatbubbles" size={22} color={colors.white} />
         </View>
         <View style={{ flex: 1 }}>
           <Text style={styles.chatTitle}>Chat with us</Text>
           <Text style={styles.chatSub}>Typical reply in a few minutes</Text>
         </View>
-        <Ionicons name="chevron-forward" size={20} color={colors.white} />
+        <Icon name="chevron-forward" size={20} color={colors.white} />
       </Pressable>
 
       <View style={styles.contacts}>
@@ -89,10 +89,10 @@ export default function HelpCenterScreen() {
   );
 }
 
-function ContactCard({ icon, color, label, onPress }: { icon: keyof typeof MaterialCommunityIcons.glyphMap; color: string; label: string; onPress: () => void }) {
+function ContactCard({ icon, color, label, onPress }: { icon: IconName; color: string; label: string; onPress: () => void }) {
   return (
     <Pressable style={styles.contact} onPress={onPress} accessibilityRole="button" accessibilityLabel={label}>
-      <MaterialCommunityIcons name={icon} size={26} color={color} />
+      <Icon name={icon} size={26} color={color} />
       <Text style={styles.contactLabel}>{label}</Text>
     </Pressable>
   );

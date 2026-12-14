@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
@@ -13,9 +13,9 @@ export function DemoBanner() {
   if (!config.isDemo) return null;
   return (
     <Pressable style={styles.bar} onPress={() => router.push('/about-demo')} accessibilityRole="button" accessibilityLabel="About this demo">
-      <Ionicons name="flask-outline" size={13} color={colors.warning} />
+      <Icon name="flask-outline" size={13} color={colors.warning} />
       <Text style={styles.text}>Demo mode · no real money moves</Text>
-      <Ionicons name="information-circle-outline" size={13} color={colors.warning} />
+      <Icon name="information-circle-outline" size={13} color={colors.warning} />
     </Pressable>
   );
 }

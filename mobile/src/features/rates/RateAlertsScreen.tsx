@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 
@@ -55,7 +55,7 @@ export default function RateAlertsScreen() {
               </View>
               <Switch value={a.active} onValueChange={() => toggle(a.id)} trackColor={{ false: colors.border, true: colors.successBright }} thumbColor={colors.white} accessibilityLabel="Alert active" />
               <Pressable onPress={() => remove(a.id)} hitSlop={8} accessibilityLabel="Delete alert">
-                <Ionicons name="trash-outline" size={20} color={colors.textMuted} />
+                <Icon name="trash-outline" size={20} color={colors.textMuted} />
               </Pressable>
             </Card>
           );

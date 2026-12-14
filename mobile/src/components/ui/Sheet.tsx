@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { useMemo, useState, type ReactNode } from 'react';
 import { FlatList, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -16,7 +16,7 @@ export function Sheet({ visible, onClose, title, children }: { visible: boolean;
         <View style={styles.header}>
           <Text style={styles.title}>{title}</Text>
           <Pressable onPress={onClose} hitSlop={10} accessibilityLabel="Close">
-            <Ionicons name="close" size={24} color={colors.textMuted} />
+            <Icon name="close" size={24} color={colors.textMuted} />
           </Pressable>
         </View>
         {children}
@@ -59,7 +59,7 @@ export function SelectSheet<T extends string>({
     <Sheet visible={visible} onClose={onClose} title={title}>
       {searchable ? (
         <View style={styles.search}>
-          <Ionicons name="search" size={18} color={colors.textSubtle} />
+          <Icon name="search" size={18} color={colors.textSubtle} />
           <TextInput value={q} onChangeText={setQ} placeholder="Search" placeholderTextColor={colors.textSubtle} style={styles.searchInput} />
         </View>
       ) : null}
@@ -86,7 +86,7 @@ export function SelectSheet<T extends string>({
                 <Text style={[styles.optionLabel, active && { color: colors.primary }]}>{item.label}</Text>
                 {!!item.description && <Text style={styles.optionDesc}>{item.description}</Text>}
               </View>
-              {active ? <Ionicons name="checkmark-circle" size={22} color={colors.primary} /> : null}
+              {active ? <Icon name="checkmark-circle" size={22} color={colors.primary} /> : null}
             </Pressable>
           );
         }}
@@ -106,7 +106,7 @@ export function SelectField({ label, value, placeholder, onPress, left }: { labe
         <Text style={[styles.fieldValue, !value && { color: colors.textSubtle }]} numberOfLines={1}>
           {value || placeholder}
         </Text>
-        <Ionicons name="chevron-down" size={18} color={colors.textMuted} />
+        <Icon name="chevron-down" size={18} color={colors.textMuted} />
       </Pressable>
     </View>
   );

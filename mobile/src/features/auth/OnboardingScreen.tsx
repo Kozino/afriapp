@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { FlatList, Image, Pressable, StyleSheet, Text, useWindowDimensions, View, type ListViewToken } from 'react-native';
@@ -11,16 +11,22 @@ import { colors, font, radius, spacing } from '@/theme';
 const SLIDES = [
   {
     icon: 'flash' as const,
+    fg: colors.orange,
+    bg: colors.orangeSoft,
     title: 'Send home in minutes',
     body: 'Pay into bank accounts, mobile money wallets or cash pickup points in 16 African countries.',
   },
   {
     icon: 'pricetags' as const,
+    fg: colors.blue,
+    bg: colors.blueSoft,
     title: 'Clear fees, upfront rates',
     body: 'See the exact fee, the exchange rate and what your family receives before you confirm.',
   },
   {
     icon: 'shield-checkmark' as const,
+    fg: colors.primary,
+    bg: colors.primarySoft,
     title: 'Protected at every step',
     body: 'Identity checks, a transaction PIN and encrypted storage keep your money and data safe.',
   },
@@ -70,9 +76,9 @@ export default function OnboardingScreen() {
           getItemLayout={(_, i) => ({ length: pageWidth, offset: pageWidth * i, index: i })}
           renderItem={({ item }) => (
             <View style={[styles.slide, { width: pageWidth }]}>
-              <View style={styles.iconRing}>
-                <View style={styles.iconCircle}>
-                  <Ionicons name={item.icon} size={48} color={colors.white} />
+              <View style={[styles.iconRing, { backgroundColor: item.bg }]}>
+                <View style={[styles.iconCircle, { backgroundColor: item.fg }]}>
+                  <Icon name={item.icon} size={48} color={colors.white} />
                 </View>
               </View>
               <Text style={styles.title}>{item.title}</Text>
@@ -98,7 +104,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.surface },
   frame: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center' },
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: spacing.xl, paddingTop: spacing.sm },
-  logo: { width: 110, height: 44 },
+  logo: { width: 54, height: 55 },
   skip: { color: colors.textMuted, fontWeight: '700', fontSize: font.md },
   slide: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.xxxl },
   iconRing: { width: 168, height: 168, borderRadius: 84, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.xxxl },

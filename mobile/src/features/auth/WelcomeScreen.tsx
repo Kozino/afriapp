@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Link, router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
@@ -78,10 +78,10 @@ export default function WelcomeScreen() {
             {SLIDES.map((s) => (
               <View key={s.badge} style={{ width: pageWidth, height: heroHeight }}>
                 <Image source={s.image} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors />
-                <LinearGradient colors={['rgba(8,59,45,0.15)', 'rgba(8,59,45,0.35)', 'rgba(8,59,45,0.96)']} style={StyleSheet.absoluteFill} />
+                <LinearGradient colors={['rgba(11,138,94,0.05)', 'rgba(11,138,94,0.35)', 'rgba(8,115,80,0.95)']} style={StyleSheet.absoluteFill} />
                 <View style={[styles.heroContent, { paddingTop: insets.top + spacing.lg }]}>
                   <View style={styles.badge}>
-                    <Ionicons name="sparkles" size={12} color={colors.mint} />
+                    <Icon name="sparkles" size={12} color={colors.white} />
                     <Text style={styles.badgeText}>{s.badge}</Text>
                   </View>
                   <View style={{ flex: 1 }} />
@@ -101,8 +101,8 @@ export default function WelcomeScreen() {
         <View style={[styles.panel, { paddingBottom: insets.bottom + spacing.lg }]}>
           <Image source={require('../../../assets/images/logo.png')} style={styles.logo} resizeMode="contain" accessibilityLabel="AfriSend" />
           <View style={styles.features}>
-            <Feature icon="flash" title={t('instantDelivery')} desc={t('fundsArriveInMinutes')} />
-            <Feature icon="lock-closed" title={t('secureVault')} desc={t('endToEndEncryption')} />
+            <Feature icon="flash" color={colors.orange} bg={colors.orangeSoft} title={t('instantDelivery')} desc={t('fundsArriveInMinutes')} />
+            <Feature icon="lock-closed" color={colors.blue} bg={colors.blueSoft} title={t('secureVault')} desc={t('endToEndEncryption')} />
           </View>
           <Button label={t('createNewAccount')} onPress={() => router.push('/create-account')} />
           <Button label={t('loginToAccount')} variant="outline" onPress={() => router.push('/login')} style={{ marginTop: spacing.md }} />
@@ -136,11 +136,11 @@ export default function WelcomeScreen() {
   );
 }
 
-function Feature({ icon, title, desc }: { icon: keyof typeof Ionicons.glyphMap; title: string; desc: string }) {
+function Feature({ icon, title, desc, color, bg }: { icon: IconName; title: string; desc: string; color: string; bg: string }) {
   return (
-    <View style={styles.feature}>
+    <View style={[styles.feature, { backgroundColor: bg }]}>
       <View style={styles.featureIcon}>
-        <Ionicons name={icon} size={16} color={colors.primary} />
+        <Icon name={icon} size={16} color={color} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={styles.featureTitle}>{title}</Text>
@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.primaryDark },
   frame: { flex: 1, width: '100%', alignSelf: 'center', backgroundColor: colors.surface },
   heroContent: { flex: 1, paddingHorizontal: spacing.xl, paddingBottom: 44 },
-  badge: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', backgroundColor: 'rgba(8,59,45,0.75)', paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill },
+  badge: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', backgroundColor: 'rgba(249,115,22,0.92)', paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill },
   badgeText: { color: colors.white, fontSize: font.xs, fontWeight: '700' },
   heroTitle: { color: colors.white, fontSize: 28, fontWeight: '800', lineHeight: 34 },
   heroSubtitle: { color: '#D1FAE5', fontSize: font.md, marginTop: spacing.sm, lineHeight: 20 },

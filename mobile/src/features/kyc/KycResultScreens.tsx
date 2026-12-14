@@ -1,4 +1,4 @@
-import { AntDesign, Feather, Ionicons, MaterialIcons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -24,7 +24,7 @@ export function KycSuccessScreen() {
       <View style={styles.top}>
         <View style={styles.ring}>
           <View style={styles.circle}>
-            <AntDesign name="check" size={40} color={colors.white} />
+            <Icon name="check" size={40} color={colors.white} />
           </View>
         </View>
         <Text style={styles.title}>{t('verificationSuccessful')}</Text>
@@ -32,18 +32,18 @@ export function KycSuccessScreen() {
       </View>
       <View style={styles.statusRow}>
         <Card style={styles.status}>
-          <MaterialIcons name="verified-user" size={18} color={colors.primary} />
+          <Icon name="verified-user" size={18} color={colors.primary} />
           <Text style={styles.statusLabel}>{t('identityStatus')}</Text>
           <Text style={[styles.statusValue, { color: colors.primary }]}>{t('confirmed')}</Text>
         </Card>
         <Card style={styles.status}>
-          <MaterialIcons name="speed" size={18} color={colors.warning} />
+          <Icon name="speed" size={18} color={colors.warning} />
           <Text style={styles.statusLabel}>Your level</Text>
           <Text style={[styles.statusValue, { color: colors.warning }]}>{limits.name}</Text>
         </Card>
       </View>
       <View style={styles.info}>
-        <Feather name="info" size={16} color={colors.primary} />
+        <Icon name="info" size={16} color={colors.primary} />
         <Text style={styles.infoText}>
           You can now send up to {limits.monthly.toLocaleString()} QAR a month ({limits.perTransaction.toLocaleString()} QAR per transfer).
           {tier < 2 ? ' Upgrade to Tier 2 any time for higher limits.' : ''}
@@ -67,7 +67,7 @@ export function KycFailedScreen() {
     >
       <View style={styles.top}>
         <View style={[styles.ring, { backgroundColor: colors.dangerSoft }]}>
-          <MaterialIcons name="error-outline" size={56} color={colors.danger} />
+          <Icon name="error-outline" size={56} color={colors.danger} />
         </View>
         <Text style={styles.title}>{t('verificationFailed')}</Text>
         <Text style={styles.subtitle}>{reason ?? t('verificationFailedDesc')}</Text>
@@ -76,7 +76,7 @@ export function KycFailedScreen() {
         <Text style={styles.tipsTitle}>{t('tipsTitle')}</Text>
         {(['tip1', 'tip2', 'tip3'] as const).map((k) => (
           <View key={k} style={styles.tip}>
-            <Ionicons name="checkmark-circle" size={18} color={colors.successBright} />
+            <Icon name="checkmark-circle" size={18} color={colors.successBright} />
             <Text style={styles.tipText}>{t(k)}</Text>
           </View>
         ))}

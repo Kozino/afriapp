@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -50,7 +50,7 @@ export default function TiersScreen() {
             </Text>
             {l.requirements.map((r) => (
               <View key={r} style={styles.req}>
-                <Ionicons name={done ? 'checkmark-circle' : 'ellipse-outline'} size={16} color={done ? colors.success : colors.textSubtle} />
+                <Icon name={done ? 'checkmark-circle' : 'ellipse-outline'} size={16} color={done ? colors.success : colors.textSubtle} />
                 <Text style={styles.reqText}>{r}</Text>
               </View>
             ))}

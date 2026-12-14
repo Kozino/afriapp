@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
@@ -44,7 +44,7 @@ export default function ProcessingScreen() {
     <SafeAreaView style={styles.container}>
       <Animated.View style={[styles.ring, { transform: [{ scale: pulse }] }]}>
         <View style={styles.circle}>
-          <Ionicons name="paper-plane" size={42} color={colors.white} />
+          <Icon name="paper-plane" size={42} color={colors.white} />
         </View>
       </Animated.View>
       <Text style={styles.title}>Sending your money</Text>
@@ -54,7 +54,7 @@ export default function ProcessingScreen() {
       <View style={styles.steps}>
         {STEPS.map((s, i) => (
           <View key={s} style={styles.step}>
-            <Ionicons name={i < step ? 'checkmark-circle' : i === step ? 'ellipse' : 'ellipse-outline'} size={20} color={i <= step ? colors.mint : 'rgba(255,255,255,0.35)'} />
+            <Icon name={i < step ? 'checkmark-circle' : i === step ? 'ellipse' : 'ellipse-outline'} size={20} color={i <= step ? colors.mint : 'rgba(255,255,255,0.35)'} />
             <Text style={[styles.stepText, i <= step && { color: colors.white }]}>{s}</Text>
           </View>
         ))}
@@ -64,7 +64,7 @@ export default function ProcessingScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.primaryDark, alignItems: 'center', justifyContent: 'center', padding: spacing.xxl },
+  container: { flex: 1, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center', padding: spacing.xxl },
   ring: { width: 150, height: 150, borderRadius: 75, backgroundColor: 'rgba(167,243,208,0.15)', alignItems: 'center', justifyContent: 'center' },
   circle: { width: 104, height: 104, borderRadius: 52, backgroundColor: colors.primaryMid, alignItems: 'center', justifyContent: 'center' },
   title: { color: colors.white, fontSize: font.xxl, fontWeight: '800', marginTop: spacing.xxl },

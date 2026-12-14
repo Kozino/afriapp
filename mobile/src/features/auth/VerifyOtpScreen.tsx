@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -57,7 +57,7 @@ export default function VerifyOtpScreen() {
   return (
     <Screen header={<AppHeader />} background={colors.surface}>
       <View style={styles.iconWrap}>
-        <Ionicons name={flow === 'signup' ? 'phone-portrait-outline' : 'shield-checkmark-outline'} size={34} color={colors.primary} />
+        <Icon name={flow === 'signup' ? 'phone-portrait-outline' : 'shield-checkmark-outline'} size={34} color={colors.primary} />
       </View>
       <Text style={styles.title}>Enter the 6-digit code</Text>
       <Text style={styles.subtitle}>

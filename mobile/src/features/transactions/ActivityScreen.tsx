@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -49,11 +49,11 @@ export default function ActivityScreen() {
           <HeaderIconButton icon="document-text-outline" label="Statements" onPress={() => router.push('/statements')} />
         </View>
         <View style={styles.search}>
-          <Ionicons name="search" size={18} color={colors.textSubtle} />
+          <Icon name="search" size={18} color={colors.textSubtle} />
           <TextInput value={query} onChangeText={setQuery} placeholder={t('searchTransactions')} placeholderTextColor={colors.textSubtle} style={styles.searchInput} accessibilityLabel="Search transactions" />
           {query ? (
             <Pressable onPress={() => setQuery('')} hitSlop={8} accessibilityLabel="Clear search">
-              <Ionicons name="close-circle" size={18} color={colors.textSubtle} />
+              <Icon name="close-circle" size={18} color={colors.textSubtle} />
             </Pressable>
           ) : null}
         </View>

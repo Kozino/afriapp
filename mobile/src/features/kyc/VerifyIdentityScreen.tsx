@@ -1,4 +1,4 @@
-import { Feather, MaterialIcons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import { Link, router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -27,7 +27,7 @@ export default function VerifyIdentityScreen() {
     >
       <View style={styles.hero}>
         <View style={styles.heroIcon}>
-          <MaterialIcons name={verified ? 'verified-user' : 'badge'} size={44} color={colors.primary} />
+          <Icon name={verified ? 'verified-user' : 'badge'} size={44} color={colors.primary} />
         </View>
         <Text style={styles.title}>{verified ? 'You are verified' : t('verifyIdentity')}</Text>
         <Text style={styles.subtitle}>
@@ -42,7 +42,7 @@ export default function VerifyIdentityScreen() {
         <>
           <Card style={styles.doc}>
             <View style={styles.docIcon}>
-              <MaterialIcons name="badge" size={24} color={colors.primary} />
+              <Icon name="badge" size={24} color={colors.primary} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.docLabel}>REQUIRED DOCUMENT</Text>
@@ -68,11 +68,11 @@ export default function VerifyIdentityScreen() {
   );
 }
 
-function Feature({ icon, title, desc }: { icon: keyof typeof Feather.glyphMap; title: string; desc: string }) {
+function Feature({ icon, title, desc }: { icon: IconName; title: string; desc: string }) {
   return (
     <Card style={styles.feature}>
       <View style={styles.featureIcon}>
-        <Feather name={icon} size={18} color={colors.primary} />
+        <Icon name={icon} size={18} color={colors.primary} />
       </View>
       <Text style={styles.featureTitle}>{title}</Text>
       <Text style={styles.featureDesc}>{desc}</Text>

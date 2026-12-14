@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -67,7 +67,7 @@ export default function KycDocumentsScreen() {
               <Image source={{ uri }} style={styles.thumb} />
             ) : (
               <View style={styles.thumbEmpty}>
-                <Ionicons name={s.slot === 'selfie' ? 'person-circle-outline' : 'camera-outline'} size={26} color={colors.primary} />
+                <Icon name={s.slot === 'selfie' ? 'person-circle-outline' : 'camera-outline'} size={26} color={colors.primary} />
               </View>
             )}
             <View style={{ flex: 1 }}>
@@ -75,7 +75,7 @@ export default function KycDocumentsScreen() {
               <Text style={styles.slotTitle}>{s.title}</Text>
               <Text style={styles.slotHint}>{uri ? 'Captured · tap to retake' : s.hint}</Text>
             </View>
-            <Ionicons name={uri ? 'checkmark-circle' : 'chevron-forward'} size={22} color={uri ? colors.success : colors.textSubtle} />
+            <Icon name={uri ? 'checkmark-circle' : 'chevron-forward'} size={22} color={uri ? colors.success : colors.textSubtle} />
           </Pressable>
         );
       })}

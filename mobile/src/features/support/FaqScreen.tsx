@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { useMemo, useState } from 'react';
 import { LayoutAnimation, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -27,7 +27,7 @@ export function FaqList({ items }: { items: FaqItem[] }) {
           >
             <View style={styles.qRow}>
               <Text style={styles.q}>{f.q}</Text>
-              <Ionicons name={isOpen ? 'chevron-up' : 'chevron-down'} size={18} color={colors.textMuted} />
+              <Icon name={isOpen ? 'chevron-up' : 'chevron-down'} size={18} color={colors.textMuted} />
             </View>
             {isOpen ? <Text style={styles.a}>{f.a}</Text> : null}
           </Pressable>
@@ -47,7 +47,7 @@ export default function FaqScreen() {
   return (
     <Screen header={<AppHeader title="Frequently asked questions" />}>
       <View style={styles.search}>
-        <Ionicons name="search" size={18} color={colors.textSubtle} />
+        <Icon name="search" size={18} color={colors.textSubtle} />
         <TextInput value={q} onChangeText={setQ} placeholder="Search help articles" placeholderTextColor={colors.textSubtle} style={styles.input} />
       </View>
       <View style={styles.topics}>

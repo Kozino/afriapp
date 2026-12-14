@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -55,7 +55,7 @@ export default function UpgradeTierScreen() {
       <SelectField label="Monthly income" value={income} placeholder="Select range" onPress={() => setSheet('income')} />
       <Text style={styles.label}>Proof of address</Text>
       <Pressable style={[styles.upload, proof && styles.uploadDone]} onPress={addProof} accessibilityRole="button">
-        {proof ? <Image source={{ uri: proof }} style={styles.thumb} /> : <Ionicons name="cloud-upload-outline" size={26} color={colors.primary} />}
+        {proof ? <Image source={{ uri: proof }} style={styles.thumb} /> : <Icon name="cloud-upload-outline" size={26} color={colors.primary} />}
         <View style={{ flex: 1 }}>
           <Text style={styles.uploadTitle}>{proof ? 'Document added' : 'Upload a document'}</Text>
           <Text style={styles.uploadSub}>{proof ? 'Tap to replace' : 'Utility bill, tenancy contract or bank statement'}</Text>

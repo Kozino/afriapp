@@ -1,11 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import { isValidElement, type ReactNode } from 'react';
 import { Image, Pressable, StyleSheet, Switch, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { colors, font, radius, shadow, spacing } from '@/theme';
+import { accentFor, colors, font, radius, shadow, spacing } from '@/theme';
 import { initials } from '@/utils/format';
 
-type IconName = keyof typeof Ionicons.glyphMap;
 
 /* ------------------------------------------------------------------ Card */
 export function Card({ children, style, onPress }: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void }) {
@@ -56,12 +55,14 @@ interface ListRowProps {
 }
 
 export function ListRow({ icon, iconColor, iconBg, left, title, subtitle, right, value, onPress, chevron = !!onPress, danger, last }: ListRowProps) {
+  // Each row gets its own accent colour (stable per title) unless one is given.
+  const accent = danger ? { fg: colors.danger, bg: colors.dangerSoft } : accentFor(title);
   const content = (
     <>
       {left ??
         (icon ? (
-          <View style={[styles.rowIcon, { backgroundColor: iconBg ?? (danger ? colors.dangerSoft : colors.primarySoft) }]}>
-            <Ionicons name={icon} size={19} color={iconColor ?? (danger ? colors.danger : colors.primary)} />
+          <View style={[styles.rowIcon, { backgroundColor: iconBg ?? accent.bg }]}>
+            <Icon name={icon} size={19} color={iconColor ?? accent.fg} />
           </View>
         ) : null)}
       <View style={styles.rowText}>
@@ -70,7 +71,7 @@ export function ListRow({ icon, iconColor, iconBg, left, title, subtitle, right,
       </View>
       {value ? <Text style={styles.rowValue}>{value}</Text> : null}
       {right}
-      {chevron ? <Ionicons name="chevron-forward" size={18} color={colors.textSubtle} /> : null}
+      {chevron ? <Icon name="chevron-forward" size={18} color={colors.textSubtle} /> : null}
     </>
   );
   const rowStyle = [styles.row, !last && styles.rowDivider];
@@ -114,7 +115,7 @@ export function KeyValue({ label, value, strong, onCopy, valueColor, last }: { l
         </Text>
         {onCopy ? (
           <Pressable onPress={onCopy} hitSlop={8} accessibilityLabel={`Copy ${label}`}>
-            <Ionicons name="copy-outline" size={16} color={colors.primary} />
+            <Icon name="copy-outline" size={16} color={colors.primary} />
           </Pressable>
         ) : null}
       </View>
@@ -131,7 +132,7 @@ export function Chip({ label, active, onPress, icon }: { label: string; active?:
       accessibilityState={{ selected: !!active }}
       style={[styles.chip, active && styles.chipActive]}
     >
-      {icon ? <Ionicons name={icon} size={14} color={active ? colors.white : colors.textMuted} /> : null}
+      {icon ? <Icon name={icon} size={14} color={active ? colors.white : colors.textMuted} /> : null}
       <Text style={[styles.chipText, active && styles.chipTextActive]}>{label}</Text>
     </Pressable>
   );
@@ -151,21 +152,22 @@ export function Badge({ label, tone = 'brand', icon }: { label: string; tone?: T
   const c = toneColors[tone];
   return (
     <View style={[styles.badge, { backgroundColor: c.bg }]}>
-      {icon ? <Ionicons name={icon} size={11} color={c.fg} /> : null}
+      {icon ? <Icon name={icon} size={11} color={c.fg} /> : null}
       <Text style={[styles.badgeText, { color: c.fg }]}>{label}</Text>
     </View>
   );
 }
 
 /* ------------------------------------------------------------------ Avatar & flag */
-export function Avatar({ name, uri, size = 44, color = colors.primarySoft, badge }: { name: string; uri?: string; size?: number; color?: string; badge?: string }) {
+export function Avatar({ name, uri, size = 44, color, badge }: { name: string; uri?: string; size?: number; color?: string; badge?: string }) {
+  const accent = accentFor(name);
   return (
     <View style={{ width: size, height: size }}>
       {uri ? (
         <Image source={{ uri }} style={{ width: size, height: size, borderRadius: size / 2 }} accessibilityIgnoresInvertColors />
       ) : (
-        <View style={[styles.avatar, { width: size, height: size, borderRadius: size / 2, backgroundColor: color }]}>
-          <Text style={[styles.avatarText, { fontSize: size * 0.36 }]}>{initials(name)}</Text>
+        <View style={[styles.avatar, { width: size, height: size, borderRadius: size / 2, backgroundColor: color ?? accent.bg }]}>
+          <Text style={[styles.avatarText, { fontSize: size * 0.36, color: accent.fg }]}>{initials(name)}</Text>
         </View>
       )}
       {badge ? (
@@ -192,7 +194,7 @@ export function EmptyState({ icon, title, message, action }: { icon: IconName; t
   return (
     <View style={styles.empty}>
       <View style={styles.emptyIcon}>
-        <Ionicons name={icon} size={30} color={colors.primary} />
+        <Icon name={icon} size={30} color={colors.primary} />
       </View>
       <Text style={styles.emptyTitle}>{title}</Text>
       {!!message && <Text style={styles.emptyMessage}>{message}</Text>}
@@ -205,7 +207,7 @@ export function Notice({ tone = 'info', icon, title, children }: { tone?: Tone; 
   const c = toneColors[tone];
   return (
     <View style={[styles.notice, { backgroundColor: c.bg }]}>
-      <Ionicons name={icon ?? (tone === 'warning' ? 'warning-outline' : tone === 'danger' ? 'alert-circle-outline' : 'information-circle-outline')} size={18} color={c.fg} />
+      <Icon name={icon ?? (tone === 'warning' ? 'warning-outline' : tone === 'danger' ? 'alert-circle-outline' : 'information-circle-outline')} size={18} color={c.fg} />
       <View style={{ flex: 1 }}>
         {!!title && <Text style={[styles.noticeTitle, { color: c.fg }]}>{title}</Text>}
         {isValidElement(children) ? children : <Text style={styles.noticeText}>{children}</Text>}

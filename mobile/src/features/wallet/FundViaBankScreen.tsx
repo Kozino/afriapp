@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -80,7 +80,7 @@ export default function FundViaBankScreen() {
         </Notice>
       </View>
       <View style={styles.note}>
-        <Ionicons name="information-circle-outline" size={14} color={colors.textMuted} />
+        <Icon name="information-circle-outline" size={14} color={colors.textMuted} />
         <Text style={styles.noteText}>Only send from a bank account in your own name. Third-party payments are returned.</Text>
       </View>
     </Screen>

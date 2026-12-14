@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { AppHeader, Button, Card, Notice, Screen } from '@/components/ui';
@@ -13,7 +13,7 @@ export default function ReferralScreen() {
     <Screen header={<AppHeader title="Invite friends" />}>
       <View style={styles.hero}>
         <View style={styles.icon}>
-          <Ionicons name="gift" size={40} color={colors.white} />
+          <Icon name="gift" size={40} color={colors.white} />
         </View>
         <Text style={styles.title}>Bring your friends to AfriSend</Text>
         <Text style={styles.subtitle}>Share your code with friends and family in Qatar. Referral rewards will be announced at launch.</Text>
@@ -43,12 +43,12 @@ export default function ReferralScreen() {
 
 const styles = StyleSheet.create({
   hero: { alignItems: 'center', marginVertical: spacing.xl, gap: spacing.sm },
-  icon: { width: 88, height: 88, borderRadius: 44, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.sm },
+  icon: { width: 88, height: 88, borderRadius: 44, backgroundColor: colors.pink, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.sm },
   title: { fontSize: font.xl, fontWeight: '800', color: colors.textStrong, textAlign: 'center' },
   subtitle: { fontSize: font.md, color: colors.textMuted, textAlign: 'center', lineHeight: 20 },
   codeCard: { alignItems: 'center', gap: spacing.sm, marginBottom: spacing.xl },
   label: { fontSize: font.xs, fontWeight: '800', color: colors.textMuted, letterSpacing: 0.8 },
-  code: { fontSize: 28, fontWeight: '800', color: colors.primary, letterSpacing: 2 },
+  code: { fontSize: 28, fontWeight: '800', color: colors.pink, letterSpacing: 2 },
   row: { flexDirection: 'row', gap: spacing.sm, alignSelf: 'stretch' },
   step: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.md },
   num: { width: 28, height: 28, borderRadius: radius.pill, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center' },

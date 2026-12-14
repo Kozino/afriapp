@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useState } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -11,7 +11,7 @@ interface PinPadProps {
   length?: number;
   error?: boolean;
   /** Shown bottom-left; e.g. biometric unlock. */
-  leftAction?: { icon: keyof typeof Ionicons.glyphMap; label: string; onPress: () => void };
+  leftAction?: { icon: IconName; label: string; onPress: () => void };
   onComplete?: (pin: string) => void;
 }
 
@@ -49,14 +49,14 @@ export function PinPad({ value, onChange, length = 6, error, leftAction, onCompl
         ))}
         {leftAction ? (
           <Pressable style={styles.key} onPress={leftAction.onPress} accessibilityLabel={leftAction.label}>
-            <Ionicons name={leftAction.icon} size={28} color={colors.primary} />
+            <Icon name={leftAction.icon} size={28} color={colors.primary} />
           </Pressable>
         ) : (
           <View style={styles.key} />
         )}
         <Key label="0" onPress={() => press('0')} />
         <Pressable style={styles.key} onPress={() => onChange(value.slice(0, -1))} accessibilityLabel="Delete digit">
-          <Ionicons name="backspace-outline" size={26} color={colors.textStrong} />
+          <Icon name="backspace-outline" size={26} color={colors.textStrong} />
         </Pressable>
       </View>
     </View>

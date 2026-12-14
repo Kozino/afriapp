@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { Link, router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -96,7 +96,7 @@ export default function CreateAccountScreen() {
       ) : null}
 
       <Pressable style={styles.terms} onPress={() => setAgreed((a) => !a)} accessibilityRole="checkbox" accessibilityState={{ checked: agreed }}>
-        <View style={[styles.checkbox, agreed && styles.checkboxOn]}>{agreed ? <Ionicons name="checkmark" size={14} color={colors.white} /> : null}</View>
+        <View style={[styles.checkbox, agreed && styles.checkboxOn]}>{agreed ? <Icon name="checkmark" size={14} color={colors.white} /> : null}</View>
         <Text style={styles.termsText}>
           I agree to the{' '}
           <Link href={{ pathname: '/legal/[doc]', params: { doc: 'terms' } }} style={styles.link}>

@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { AppHeader, Card, KeyValue, Screen } from '@/components/ui';
@@ -10,7 +10,7 @@ export default function AboutDemoScreen() {
   return (
     <Screen header={<AppHeader title="About this demo" backIcon="close" />}>
       <View style={styles.hero}>
-        <Ionicons name="flask" size={36} color={colors.warning} />
+        <Icon name="flask" size={36} color={colors.warning} />
         <Text style={styles.title}>AfriSend MVP</Text>
         <Text style={styles.subtitle}>A working prototype of the customer app. It shows the full product experience before the licensed backend is connected.</Text>
       </View>

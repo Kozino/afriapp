@@ -1,4 +1,4 @@
-import { MaterialIcons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -41,8 +41,8 @@ export function TransactionRow({ tx, hidden }: { tx: Transaction; hidden?: boole
       accessibilityRole="button"
       accessibilityLabel={`${transactionTitle(tx)}, ${formatAmount(tx.amount)} QAR, ${meta.label}`}
     >
-      <View style={[styles.icon, { backgroundColor: isSend ? '#FEF2F2' : colors.primarySoft }]}>
-        <MaterialIcons name={isSend ? 'arrow-outward' : 'arrow-downward'} size={20} color={isSend ? colors.danger : colors.primary} />
+      <View style={[styles.icon, { backgroundColor: isSend ? colors.orangeSoft : colors.primarySoft }]}>
+        <Icon name={isSend ? 'arrow-outward' : 'arrow-downward'} size={20} color={isSend ? colors.orange : colors.primary} />
       </View>
       <View style={styles.mid}>
         <View style={styles.nameRow}>

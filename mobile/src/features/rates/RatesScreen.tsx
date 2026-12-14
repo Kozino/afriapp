@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -57,7 +57,7 @@ export default function RatesScreen() {
             <Text style={styles.ccy}>
               {corridor.flag} {corridor.currency}
             </Text>
-            <Ionicons name="chevron-down" size={16} color={colors.textMuted} />
+            <Icon name="chevron-down" size={16} color={colors.textMuted} />
           </Pressable>
         </View>
         <Text style={styles.calcNote}>
@@ -65,7 +65,7 @@ export default function RatesScreen() {
         </Text>
         <Pressable style={styles.sendBtn} onPress={() => router.push({ pathname: '/send', params: { country } })} accessibilityRole="button">
           <Text style={styles.sendText}>Send to {corridor.country}</Text>
-          <Ionicons name="arrow-forward" size={16} color={colors.white} />
+          <Icon name="arrow-forward" size={16} color={colors.white} />
         </Pressable>
       </Card>
 

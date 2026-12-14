@@ -1,4 +1,5 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,7 +9,7 @@ import { Badge, Button, Card, ListRow, SectionHeader } from '@/components/ui';
 import { TIER_LIMITS } from '@/constants/pricing';
 import { useT } from '@/i18n';
 import { monthlySent, useAppStore } from '@/store/appStore';
-import { colors, font, radius, shadow, spacing } from '@/theme';
+import { colors, font, gradients, radius, shadow, spacing } from '@/theme';
 import { formatAmount } from '@/utils/format';
 
 /** Wallet hub: balance, top-ups in progress, payment methods and money tools. */
@@ -27,25 +28,25 @@ export default function WalletScreen() {
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         <Text style={styles.title}>{t('wallet')}</Text>
-        <View style={styles.card}>
+        <LinearGradient colors={gradients.ocean} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.card}>
           <Text style={styles.label}>AVAILABLE BALANCE</Text>
           <Text style={styles.amount}>
             {hideBalance ? '••••••' : formatAmount(balance)} <Text style={styles.ccy}>QAR</Text>
           </Text>
           <View style={styles.row}>
             <Button label={t('addFunds')} icon="add" variant="light" size="sm" onPress={() => router.push('/fund')} style={{ flex: 1 }} />
-            <Button label={t('send')} icon="paper-plane" variant="secondary" size="sm" onPress={() => router.push('/send')} style={{ flex: 1 }} />
+            <Button label={t('send')} icon="paper-plane" variant="light" size="sm" onPress={() => router.push('/send')} style={{ flex: 1 }} />
           </View>
-        </View>
+        </LinearGradient>
 
         <View style={styles.stats}>
           <Card style={styles.stat}>
             <Text style={styles.statLabel}>Sent this month</Text>
-            <Text style={styles.statValue}>{formatAmount(used, 0)} QAR</Text>
+            <Text style={[styles.statValue, { color: colors.orange }]}>{formatAmount(used, 0)} QAR</Text>
           </Card>
           <Card style={styles.stat}>
             <Text style={styles.statLabel}>Left this month</Text>
-            <Text style={styles.statValue}>{formatAmount(Math.max(0, limits.monthly - used), 0)} QAR</Text>
+            <Text style={[styles.statValue, { color: colors.primary }]}>{formatAmount(Math.max(0, limits.monthly - used), 0)} QAR</Text>
           </Card>
         </View>
 
@@ -89,7 +90,7 @@ export default function WalletScreen() {
         </Card>
 
         <View style={styles.safe}>
-          <Ionicons name="shield-checkmark-outline" size={16} color={colors.textMuted} />
+          <Icon name="shield-checkmark-outline" size={16} color={colors.textMuted} />
           <Text style={styles.safeText}>At launch, customer funds will be held in a safeguarded account with our licensed partner bank.</Text>
         </View>
       </ScrollView>
@@ -101,10 +102,10 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   scroll: { padding: spacing.xl, paddingBottom: spacing.xxxl, width: '100%', maxWidth: 560, alignSelf: 'center' },
   title: { fontSize: font.xl, fontWeight: '800', color: colors.textStrong, marginBottom: spacing.lg },
-  card: { backgroundColor: colors.primary, borderRadius: radius.xxl, padding: spacing.xl, ...shadow.raised },
-  label: { color: colors.mint, fontSize: font.xs, fontWeight: '800', letterSpacing: 0.8 },
+  card: { borderRadius: radius.xxl, padding: spacing.xl, ...shadow.raised },
+  label: { color: 'rgba(255,255,255,0.85)', fontSize: font.xs, fontWeight: '800', letterSpacing: 0.8 },
   amount: { color: colors.white, fontSize: 32, fontWeight: '800', marginTop: spacing.sm, marginBottom: spacing.lg },
-  ccy: { fontSize: font.lg, color: colors.successSoft },
+  ccy: { fontSize: font.lg, color: 'rgba(255,255,255,0.85)' },
   row: { flexDirection: 'row', gap: spacing.sm },
   stats: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.lg },
   stat: { flex: 1, padding: spacing.md },

@@ -1,4 +1,4 @@
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -11,7 +11,7 @@ import type { Beneficiary, CountryCode, PayoutMethod, Relationship } from '@/typ
 
 export type BeneficiaryInput = Omit<Beneficiary, 'id' | 'createdAt'>;
 
-const METHOD_META: Record<PayoutMethod, { label: string; icon: keyof typeof MaterialCommunityIcons.glyphMap }> = {
+const METHOD_META: Record<PayoutMethod, { label: string; icon: IconName }> = {
   bank: { label: 'Bank account', icon: 'bank' },
   mobile: { label: 'Mobile money', icon: 'cellphone' },
   cash: { label: 'Cash pickup', icon: 'storefront-outline' },
@@ -160,7 +160,7 @@ export function BeneficiaryForm({
           const active = m === method;
           return (
             <Pressable key={m} onPress={() => setMethod(m)} style={[styles.method, active && styles.methodActive]} accessibilityRole="radio" accessibilityState={{ selected: active }}>
-              <MaterialCommunityIcons name={METHOD_META[m].icon} size={22} color={active ? colors.white : colors.primary} />
+              <Icon name={METHOD_META[m].icon} size={22} color={active ? colors.white : colors.primary} />
               <Text style={[styles.methodText, active && { color: colors.white }]}>{METHOD_META[m].label}</Text>
             </Pressable>
           );
@@ -178,11 +178,11 @@ export function BeneficiaryForm({
               placeholder={`${corridor.accountLength}-digit account number`}
               keyboardType="number-pad"
               error={touched ? errors.account ?? errors.lookup : errors.lookup}
-              suffix={lookup === 'loading' ? <ActivityIndicator size="small" color={colors.primary} /> : lookup === 'ok' ? <Ionicons name="checkmark-circle" size={20} color={colors.success} /> : null}
+              suffix={lookup === 'loading' ? <ActivityIndicator size="small" color={colors.primary} /> : lookup === 'ok' ? <Icon name="checkmark-circle" size={20} color={colors.success} /> : null}
             />
             {lookup === 'ok' && verifiedName ? (
               <View style={styles.verified}>
-                <Ionicons name="shield-checkmark" size={16} color={colors.success} />
+                <Icon name="shield-checkmark" size={16} color={colors.success} />
                 <Text style={styles.verifiedText}>
                   Account name: <Text style={{ fontWeight: '800' }}>{verifiedName}</Text>
                 </Text>

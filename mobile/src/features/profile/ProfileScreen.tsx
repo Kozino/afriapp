@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -54,7 +54,7 @@ export default function ProfileScreen() {
         <View style={styles.headerRow}>
           <Text style={styles.title}>{t('profile')}</Text>
           <Pressable onPress={() => router.push('/settings')} style={styles.iconBtn} accessibilityLabel="Settings">
-            <Ionicons name="settings-outline" size={20} color={colors.primary} />
+            <Icon name="settings-outline" size={20} color={colors.primary} />
           </Pressable>
         </View>
 
@@ -62,13 +62,13 @@ export default function ProfileScreen() {
           <Pressable onPress={changePhoto} accessibilityRole="button" accessibilityLabel="Change profile photo">
             <Avatar name={profile.fullName} uri={profile.avatarUri} size={84} />
             <View style={styles.camera}>
-              <Ionicons name="camera" size={14} color={colors.white} />
+              <Icon name="camera" size={14} color={colors.white} />
             </View>
           </Pressable>
           <Text style={styles.name}>{profile.fullName}</Text>
           <Pressable style={styles.idPill} onPress={() => copyToClipboard(profile.walletId, 'Wallet ID')}>
             <Text style={styles.idText}>ID: {profile.walletId}</Text>
-            <Ionicons name="copy-outline" size={12} color={colors.textMuted} />
+            <Icon name="copy-outline" size={12} color={colors.textMuted} />
           </Pressable>
           <Pressable onPress={() => router.push('/kyc/tiers')}>
             <Badge label={kyc.tier === 0 ? 'Not verified' : `Verified · ${TIER_LIMITS[kyc.tier].name}`} tone={kyc.tier === 0 ? 'warning' : 'success'} icon={kyc.tier === 0 ? 'alert-circle' : 'shield-checkmark'} />
@@ -76,9 +76,9 @@ export default function ProfileScreen() {
         </View>
 
         <View style={styles.stats}>
-          <Stat label="Total sent (QAR)" value={formatAmount(totalSent, 0)} />
-          <Stat label="Corridors" value={String(corridors)} />
-          <Stat label="Success rate" value={transfers.length ? `${successRate}%` : '—'} />
+          <Stat label="Total sent (QAR)" value={formatAmount(totalSent, 0)} color={colors.primary} />
+          <Stat label="Corridors" value={String(corridors)} color={colors.orange} />
+          <Stat label="Success rate" value={transfers.length ? `${successRate}%` : '—'} color={colors.violet} />
         </View>
 
         <Text style={styles.section}>ACCOUNT</Text>
@@ -110,10 +110,10 @@ export default function ProfileScreen() {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value, color }: { label: string; value: string; color: string }) {
   return (
     <View style={styles.stat}>
-      <Text style={styles.statValue}>{value}</Text>
+      <Text style={[styles.statValue, { color }]}>{value}</Text>
       <Text style={styles.statLabel}>{label}</Text>
     </View>
   );
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   title: { fontSize: font.xl, fontWeight: '800', color: colors.textStrong },
   iconBtn: { width: 40, height: 40, borderRadius: radius.md, backgroundColor: colors.primaryTint, alignItems: 'center', justifyContent: 'center' },
   hero: { alignItems: 'center', gap: spacing.sm, marginTop: spacing.lg },
-  camera: { position: 'absolute', right: 0, bottom: 0, width: 28, height: 28, borderRadius: 14, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.white },
+  camera: { position: 'absolute', right: 0, bottom: 0, width: 28, height: 28, borderRadius: 14, backgroundColor: colors.orange, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.white },
   name: { fontSize: font.xl, fontWeight: '800', color: colors.textStrong, marginTop: spacing.sm },
   idPill: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   idText: { color: colors.textMuted, fontSize: font.sm, fontWeight: '600' },

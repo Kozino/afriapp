@@ -1,4 +1,4 @@
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -85,7 +85,7 @@ export default function FundWalletScreen() {
         <KeyValue label="You pay" value={`${formatAmount(amount + fee)} QAR`} strong last />
       </Card>
       <View style={styles.secure}>
-        <Ionicons name="lock-closed" size={14} color={colors.textMuted} />
+        <Icon name="lock-closed" size={14} color={colors.textMuted} />
         <Text style={styles.secureText}>{t('encryptedTransactions')}</Text>
       </View>
     </Screen>
@@ -95,7 +95,7 @@ export default function FundWalletScreen() {
 interface SourceRowProps {
   active: boolean;
   onPress: () => void;
-  icon: keyof typeof MaterialCommunityIcons.glyphMap;
+  icon: IconName;
   title: string;
   subtitle: string;
   badge?: string;
@@ -105,14 +105,14 @@ function SourceRow({ active, onPress, icon, title, subtitle, badge }: SourceRowP
   return (
     <Pressable style={[styles.source, active && styles.sourceActive]} onPress={onPress} accessibilityRole="radio" accessibilityState={{ selected: active }}>
       <View style={[styles.sourceIcon, active && { backgroundColor: colors.primary }]}>
-        <MaterialCommunityIcons name={icon} size={20} color={active ? colors.white : colors.primary} />
+        <Icon name={icon} size={20} color={active ? colors.white : colors.primary} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={styles.sourceTitle}>{title}</Text>
         <Text style={styles.sourceSub}>{subtitle}</Text>
       </View>
       {badge ? <Badge label={badge} tone="success" /> : null}
-      <Ionicons name={active ? 'radio-button-on' : 'radio-button-off'} size={20} color={colors.primary} />
+      <Icon name={active ? 'radio-button-on' : 'radio-button-off'} size={20} color={colors.primary} />
     </Pressable>
   );
 }

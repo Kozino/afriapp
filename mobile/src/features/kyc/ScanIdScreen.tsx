@@ -1,4 +1,4 @@
-import { Ionicons, MaterialIcons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
@@ -45,7 +45,7 @@ export default function ScanIdScreen() {
   if (!permission.granted) {
     return (
       <SafeAreaView style={[styles.container, styles.center]}>
-        <Ionicons name="camera-outline" size={48} color={colors.mint} />
+        <Icon name="camera-outline" size={48} color={colors.mint} />
         <Text style={styles.permTitle}>{t('requestingCamera')}</Text>
         <Text style={styles.permText}>We need the camera to photograph your ID. You can also choose an existing photo.</Text>
         <View style={{ gap: spacing.sm, alignSelf: 'stretch', marginTop: spacing.xl }}>
@@ -62,11 +62,11 @@ export default function ScanIdScreen() {
       <CameraView ref={camRef} style={StyleSheet.absoluteFill} facing={facing} enableTorch={torch} />
       <SafeAreaView edges={['top']} style={styles.top}>
         <Pressable onPress={() => router.back()} style={styles.iconBtn} accessibilityLabel="Close scanner">
-          <Ionicons name="close" size={24} color={colors.white} />
+          <Icon name="close" size={24} color={colors.white} />
         </Pressable>
         <Text style={styles.topTitle}>{side === 'front' ? 'Front of ID' : 'Back of ID'}</Text>
         <Pressable onPress={chooseFromLibrary} style={styles.iconBtn} accessibilityLabel="Choose from library">
-          <Ionicons name="images-outline" size={22} color={colors.white} />
+          <Icon name="images-outline" size={22} color={colors.white} />
         </Pressable>
       </SafeAreaView>
 
@@ -82,7 +82,7 @@ export default function ScanIdScreen() {
       <SafeAreaView edges={['bottom']} style={styles.controls}>
         <Pressable style={styles.control} onPress={() => setTorch((v) => !v)} accessibilityLabel={torch ? t('flashOn') : t('flashOff')}>
           <View style={styles.controlCircle}>
-            <Ionicons name={torch ? 'flash' : 'flash-off'} size={18} color={colors.white} />
+            <Icon name={torch ? 'flash' : 'flash-off'} size={18} color={colors.white} />
           </View>
           <Text style={styles.controlText}>{torch ? t('flashOn') : t('flashOff')}</Text>
         </Pressable>
@@ -91,13 +91,13 @@ export default function ScanIdScreen() {
         </Pressable>
         <Pressable style={styles.control} onPress={() => setFacing((f) => (f === 'back' ? 'front' : 'back'))} accessibilityLabel={t('flip')}>
           <View style={styles.controlCircle}>
-            <Ionicons name="camera-reverse" size={18} color={colors.white} />
+            <Icon name="camera-reverse" size={18} color={colors.white} />
           </View>
           <Text style={styles.controlText}>{t('flip')}</Text>
         </Pressable>
       </SafeAreaView>
       <View style={styles.info}>
-        <MaterialIcons name="shield" size={14} color={colors.mint} />
+        <Icon name="shield" size={14} color={colors.mint} />
         <Text style={styles.infoText}>{t('dataEncrypted')}</Text>
       </View>
     </View>

@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { Link, Redirect, router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -64,7 +64,7 @@ export default function ReviewTransferScreen() {
       }
     >
       <View style={styles.quote}>
-        <Ionicons name="time-outline" size={16} color={expired ? colors.danger : colors.success} />
+        <Icon name="time-outline" size={16} color={expired ? colors.danger : colors.success} />
         <Text style={[styles.quoteText, expired && { color: colors.danger }]}>
           {expired ? 'Rate guarantee expired' : `Rate guaranteed for ${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, '0')}`}
         </Text>

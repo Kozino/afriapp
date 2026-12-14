@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
@@ -49,7 +49,7 @@ export default function CardOtpScreen() {
   return (
     <Screen header={<AppHeader title="Card verification" />} footer={<Button label={t('verify')} onPress={() => verify()} loading={loading} disabled={code.length < 6 || !chargeId} />}>
       <View style={styles.badge}>
-        <Ionicons name="shield-checkmark" size={14} color={colors.primary} />
+        <Icon name="shield-checkmark" size={14} color={colors.primary} />
         <Text style={styles.badgeText}>3-D Secure</Text>
       </View>
       <Text style={styles.title}>{t('enterOtp')}</Text>

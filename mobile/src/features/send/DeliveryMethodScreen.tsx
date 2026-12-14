@@ -1,4 +1,4 @@
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -11,7 +11,7 @@ import { useAppStore } from '@/store/appStore';
 import { colors, font, radius, spacing } from '@/theme';
 import type { PayoutMethod } from '@/types/models';
 
-const META: Record<PayoutMethod, { icon: keyof typeof MaterialCommunityIcons.glyphMap; titleKey: 'bankTransfer' | 'mobileMoney' | 'cashPickup'; desc: string }> = {
+const META: Record<PayoutMethod, { icon: IconName; titleKey: 'bankTransfer' | 'mobileMoney' | 'cashPickup'; desc: string }> = {
   bank: { icon: 'bank', titleKey: 'bankTransfer', desc: 'Paid straight into their bank account' },
   mobile: { icon: 'cellphone', titleKey: 'mobileMoney', desc: 'Paid to their mobile money wallet' },
   cash: { icon: 'storefront-outline', titleKey: 'cashPickup', desc: 'Collected with ID at a partner location' },
@@ -66,7 +66,7 @@ export default function DeliveryMethodScreen() {
         return (
           <Pressable key={m} onPress={() => setSelected(m)} style={[styles.card, active && styles.cardActive]} accessibilityRole="radio" accessibilityState={{ selected: active }}>
             <View style={[styles.icon, active && { backgroundColor: colors.primary }]}>
-              <MaterialCommunityIcons name={META[m].icon} size={22} color={active ? colors.white : colors.primary} />
+              <Icon name={META[m].icon} size={22} color={active ? colors.white : colors.primary} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.title}>{t(META[m].titleKey)}</Text>
@@ -77,7 +77,7 @@ export default function DeliveryMethodScreen() {
                 {!hasDetails(m) ? <Badge label="Needs details" tone="warning" /> : null}
               </View>
             </View>
-            <Ionicons name={active ? 'radio-button-on' : 'radio-button-off'} size={22} color={colors.primary} />
+            <Icon name={active ? 'radio-button-on' : 'radio-button-off'} size={22} color={colors.primary} />
           </Pressable>
         );
       })}

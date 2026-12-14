@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 
 import { colors, font, radius, spacing } from '@/theme';
@@ -9,7 +9,7 @@ interface ButtonProps {
   label: string;
   onPress?: () => void;
   variant?: Variant;
-  icon?: keyof typeof Ionicons.glyphMap;
+  icon?: IconName;
   iconPosition?: 'left' | 'right';
   loading?: boolean;
   disabled?: boolean;
@@ -41,7 +41,7 @@ export function Button({
 }: ButtonProps) {
   const p = palette[variant];
   const isDisabled = disabled || loading;
-  const iconEl = icon ? <Ionicons name={icon} size={size === 'sm' ? 16 : 18} color={p.fg} /> : null;
+  const iconEl = icon ? <Icon name={icon} size={size === 'sm' ? 16 : 18} color={p.fg} /> : null;
   return (
     <Pressable
       testID={testID}

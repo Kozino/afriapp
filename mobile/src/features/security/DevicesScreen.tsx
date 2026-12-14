@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/ui/Icon';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { confirm, toast } from '@/components/feedback/dialogStore';
@@ -19,7 +19,7 @@ export default function DevicesScreen() {
       {devices.map((d) => (
         <Card key={d.id} style={styles.card}>
           <View style={styles.icon}>
-            <Ionicons name={d.platform === 'Web' ? 'laptop-outline' : 'phone-portrait-outline'} size={22} color={colors.primary} />
+            <Icon name={d.platform === 'Web' ? 'laptop-outline' : 'phone-portrait-outline'} size={22} color={colors.primary} />
           </View>
           <View style={{ flex: 1 }}>
             <View style={styles.row}>

@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import { router, type Href } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -11,7 +11,7 @@ import { colors, font, radius, spacing } from '@/theme';
 import type { NotificationCategory } from '@/types/models';
 import { timeAgo } from '@/utils/format';
 
-const META: Record<NotificationCategory, { icon: keyof typeof Ionicons.glyphMap; color: string; bg: string }> = {
+const META: Record<NotificationCategory, { icon: IconName; color: string; bg: string }> = {
   transfer: { icon: 'paper-plane', color: colors.success, bg: colors.primarySoft },
   wallet: { icon: 'wallet', color: colors.primary, bg: colors.primarySoft },
   rates: { icon: 'trending-up', color: colors.info, bg: colors.infoSoft },
@@ -70,7 +70,7 @@ export default function NotificationsScreen() {
               accessibilityRole="button"
             >
               <View style={[styles.icon, { backgroundColor: m.bg }]}>
-                <Ionicons name={m.icon} size={20} color={m.color} />
+                <Icon name={m.icon} size={20} color={m.color} />
               </View>
               <View style={{ flex: 1 }}>
                 <View style={styles.titleRow}>
