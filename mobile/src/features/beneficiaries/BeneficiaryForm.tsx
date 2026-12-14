@@ -2,7 +2,7 @@ import { Icon, type IconName } from '@/components/ui/Icon';
 import { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Button, FlagCircle, Notice, SelectField, SelectSheet, TextField } from '@/components/ui';
+import { Button, FlagRound, Notice, SelectField, SelectSheet, TextField } from '@/components/ui';
 import { availablePayoutMethods, CORRIDORS, getCorridor } from '@/constants/corridors';
 import { RELATIONSHIPS, relationshipLabel } from '@/constants/lists';
 import { api } from '@/services/api';
@@ -144,7 +144,7 @@ export function BeneficiaryForm({
           const active = c.code === country;
           return (
             <Pressable key={c.code} onPress={() => changeCountry(c.code)} style={[styles.country, active && styles.countryActive]} accessibilityRole="radio" accessibilityState={{ selected: active }} accessibilityLabel={c.country}>
-              <FlagCircle colors={c.flagColors} size={30} />
+              <FlagRound code={c.code} size={30} ring="transparent" />
               <Text style={[styles.countryName, active && { color: colors.primary }]} numberOfLines={1}>
                 {c.country}
               </Text>

@@ -52,7 +52,7 @@ export default function DeliveryMethodScreen() {
       footer={<Button label={hasDetails(selected) ? t('continue') : `Add ${t(META[selected].titleKey).toLowerCase()} details`} onPress={onContinue} />}
     >
       <View style={styles.recipient}>
-        <Avatar name={ben.fullName} badge={corridor.flag} />
+        <Avatar name={ben.fullName} country={corridor.code} />
         <View>
           <Text style={styles.name}>{ben.fullName}</Text>
           <Text style={styles.country}>

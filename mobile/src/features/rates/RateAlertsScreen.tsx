@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { toast } from '@/components/feedback/dialogStore';
-import { AppHeader, Button, Card, EmptyState, FlagCircle, Notice, Screen, SelectField, SelectSheet, Sheet, TextField } from '@/components/ui';
+import { AppHeader, Button, Card, EmptyState, FlagRound, Notice, Screen, SelectField, SelectSheet, Sheet, TextField } from '@/components/ui';
 import { CORRIDORS, getCorridor } from '@/constants/corridors';
 import { customerRate } from '@/constants/pricing';
 import { useAppStore } from '@/store/appStore';
@@ -44,7 +44,7 @@ export default function RateAlertsScreen() {
           const now = customerRate(simulatedRate(a.country));
           return (
             <Card key={a.id} style={styles.card}>
-              <FlagCircle colors={c.flagColors} size={32} />
+              <FlagRound code={c.code} size={32} ring="transparent" />
               <View style={{ flex: 1 }}>
                 <Text style={styles.title}>
                   QAR → {c.currency} at {formatRate(a.targetRate)}

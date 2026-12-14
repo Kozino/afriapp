@@ -81,7 +81,7 @@ export default function ReviewTransferScreen() {
       <Text style={styles.section}>{t('recipientDetails')}</Text>
       <Card>
         <View style={styles.recipientRow}>
-          <Avatar name={ben.fullName} badge={corridor.flag} />
+          <Avatar name={ben.fullName} country={corridor.code} />
           <View style={{ flex: 1 }}>
             <Text style={styles.name}>{ben.verifiedName ?? ben.fullName}</Text>
             <Text style={styles.sub}>{relationshipLabel(ben.relationship)}</Text>

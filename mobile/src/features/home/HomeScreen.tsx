@@ -6,7 +6,7 @@ import { Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-n
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { TransactionRow } from '@/components/domain/TransactionRow';
-import { Avatar, Chip, DemoBanner, EmptyState, HeaderIconButton, ProgressBar } from '@/components/ui';
+import { Avatar, Chip, DemoBanner, EmptyState, Flag, HeaderIconButton, ProgressBar } from '@/components/ui';
 import { CORRIDORS, getCorridor } from '@/constants/corridors';
 import { customerRate, TIER_LIMITS } from '@/constants/pricing';
 import { useT } from '@/i18n';
@@ -145,7 +145,7 @@ export default function HomeScreen() {
                 </Text>
               </View>
               <Animated.View style={[styles.tickerRow, { opacity: fade }]}>
-                <Text>{corridor.flag}</Text>
+                <Flag code={corridor.code} width={20} />
                 <Text style={styles.tickerCountry}>{corridor.country}:</Text>
                 <Text style={styles.tickerRate}>
                   1 QAR = <Text style={styles.tickerBold}>{formatRate(liveRate)} {corridor.currency}</Text>
@@ -214,10 +214,16 @@ export default function HomeScreen() {
             </Pressable>
             {beneficiaries.slice(0, 8).map((b) => (
               <Pressable key={b.id} style={styles.contact} onPress={() => startSend({ beneficiaryId: b.id })} accessibilityLabel={`Send to ${b.fullName}`}>
-                <Avatar name={b.fullName} size={54} badge={getCorridor(b.country).flag} />
+                <Avatar name={b.fullName} size={54} country={b.country} />
                 <Text style={styles.contactName} numberOfLines={1}>
                   {b.fullName.split(' ')[0]}
                 </Text>
+                <View style={styles.contactCountry}>
+                  <Flag code={b.country} width={14} />
+                  <Text style={styles.contactCountryText} numberOfLines={1}>
+                    {getCorridor(b.country).country}
+                  </Text>
+                </View>
               </Pressable>
             ))}
           </ScrollView>
@@ -329,9 +335,11 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: font.lg, fontWeight: '800', color: colors.textStrong },
   sectionAction: { fontSize: font.sm, fontWeight: '700', color: colors.primary },
   contacts: { gap: spacing.lg, paddingRight: spacing.lg },
-  contact: { alignItems: 'center', width: 60 },
+  contact: { alignItems: 'center', width: 64 },
   addCircle: { width: 54, height: 54, borderRadius: 27, borderWidth: 1.5, borderStyle: 'dashed', borderColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
-  contactName: { fontSize: font.xs, fontWeight: '700', color: colors.textBody, marginTop: 6 },
+  contactName: { fontSize: font.xs, fontWeight: '700', color: colors.textBody, marginTop: 8 },
+  contactCountry: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 3, maxWidth: 64 },
+  contactCountryText: { fontSize: 10, fontWeight: '700', color: colors.textMuted, letterSpacing: 0.3 },
   filters: { flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.sm },
 });
 

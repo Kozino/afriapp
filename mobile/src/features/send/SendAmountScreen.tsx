@@ -114,7 +114,7 @@ export default function SendAmountScreen() {
       <Pressable style={styles.recipient} onPress={() => setPickerOpen(true)} accessibilityRole="button" testID="pick-recipient">
         {ben ? (
           <>
-            <Avatar name={ben.fullName} badge={corridor.flag} />
+            <Avatar name={ben.fullName} country={corridor.code} />
             <View style={{ flex: 1 }}>
               <Text style={styles.recipientName}>{ben.fullName}</Text>
               <Text style={styles.recipientSub}>
@@ -210,7 +210,7 @@ export default function SendAmountScreen() {
             value: b.id,
             label: b.fullName,
             description: `${getCorridor(b.country).country} · ${b.bankName ?? b.mobileProvider ?? b.cashPartner}`,
-            left: <Avatar name={b.fullName} size={38} badge={getCorridor(b.country).flag} />,
+            left: <Avatar name={b.fullName} size={38} country={b.country} />,
           })),
           { value: '__new', label: 'Add a new recipient', left: <View style={styles.emptyAvatarSmall}><Icon name="add" size={20} color={colors.primary} /></View> },
         ]}

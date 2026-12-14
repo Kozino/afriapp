@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { AppHeader, Card, FlagCircle, HeaderIconButton, Screen, SelectSheet } from '@/components/ui';
+import { AppHeader, Card, FlagRound, HeaderIconButton, Screen, SelectSheet } from '@/components/ui';
 import { CORRIDORS, getCorridor } from '@/constants/corridors';
 import { customerRate, FX_MARGIN, transferFee } from '@/constants/pricing';
 import { colors, font, radius, spacing } from '@/theme';
@@ -73,7 +73,7 @@ export default function RatesScreen() {
       <Card style={{ padding: 0, overflow: 'hidden' }}>
         {rows.map(({ c, rate: r, change }, i) => (
           <Pressable key={c.code} style={[styles.row, i < rows.length - 1 && styles.rowDivider]} onPress={() => setCountry(c.code)} accessibilityRole="button">
-            <FlagCircle colors={c.flagColors} size={28} />
+            <FlagRound code={c.code} size={28} ring="transparent" />
             <View style={{ flex: 1 }}>
               <Text style={styles.country}>{c.country}</Text>
               <Text style={styles.code}>QAR → {c.currency}</Text>
@@ -96,7 +96,7 @@ export default function RatesScreen() {
         onClose={() => setPickerOpen(false)}
         title="Receive currency"
         searchable
-        options={CORRIDORS.map((c) => ({ value: c.code, label: `${c.country}`, description: c.currency, left: <FlagCircle colors={c.flagColors} size={28} /> }))}
+        options={CORRIDORS.map((c) => ({ value: c.code, label: `${c.country}`, description: c.currency, left: <FlagRound code={c.code} size={28} ring="transparent" /> }))}
         selected={country}
         onSelect={(v) => setCountry(v as CountryCode)}
       />

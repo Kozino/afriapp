@@ -61,7 +61,7 @@ export default function RecipientsScreen() {
             return (
               <View style={styles.card}>
                 <Pressable style={styles.cardMain} onPress={() => router.push({ pathname: '/send', params: { beneficiaryId: b.id } })} accessibilityRole="button" accessibilityLabel={`Send to ${b.fullName}`}>
-                  <Avatar name={b.fullName} badge={c.flag} />
+                  <Avatar name={b.fullName} country={c.code} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.name}>{b.fullName}</Text>
                     <Text style={styles.sub} numberOfLines={1}>
