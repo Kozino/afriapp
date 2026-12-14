@@ -2,7 +2,7 @@ import { Icon } from '@/components/ui/Icon';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Badge } from '@/components/ui';
+import { Badge, Flag } from '@/components/ui';
 import { getCorridor } from '@/constants/corridors';
 import { colors, font, radius, spacing } from '@/theme';
 import type { Transaction, TransactionStatus } from '@/types/models';
@@ -49,7 +49,7 @@ export function TransactionRow({ tx, hidden }: { tx: Transaction; hidden?: boole
           <Text style={styles.name} numberOfLines={1}>
             {transactionTitle(tx)}
           </Text>
-          <Text>{corridor?.flag ?? '🇶🇦'}</Text>
+          <Flag code={corridor?.code ?? 'QA'} width={18} />
         </View>
         <Text style={styles.sub} numberOfLines={1}>
           {transactionSubtitle(tx)}
